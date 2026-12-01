@@ -1,4 +1,5 @@
 import customtkinter as ctk
+
 from game_view import GameView
 from scores_vie import ScoresView
 
