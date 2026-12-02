@@ -14,7 +14,7 @@ class App(ctk.CTk):
         self.title("ADIVINAR_PELICULA")
         self.geometry("900x600")
         self._set_appearance_mode("dark")
-        self.minsize(800, 600)
+        self.minsize(1080, 700)
         self.configurar_font()
         # Generamos un único contenedor para GameView y ScoresView
         self.contenedor = ctk.CTkFrame(self, fg_color="transparent")

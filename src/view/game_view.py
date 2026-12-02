@@ -1,6 +1,6 @@
 import os.path
 from typing import Union
-from PIL import Image as Img
+from PIL import Image
 import customtkinter as ctk
 
 class GameView(ctk.CTkFrame):
@@ -9,7 +9,9 @@ class GameView(ctk.CTkFrame):
         super().__init__(parent,**kwargs)
         ruta_directorio_imagen = os.path.dirname(os.path.abspath(__file__))
         ruta_imagen = os.path.normpath(os.path.join(ruta_directorio_imagen, "..", "..", "assets"))
-        ruta_imagen_defecto = os.path.join(ruta_imagen, "pista-juego-pelicula")
+        ruta_imagen_defecto = os.path.join(ruta_imagen, "pista-juego-pelicula.png")
+
+
 
         self._set_appearance_mode("dark")
 
@@ -26,9 +28,11 @@ class GameView(ctk.CTkFrame):
 
 
         self.cabecera_frame()
-
         if os.path.exists(ruta_imagen_defecto):
             self.cargar_imagen(ruta_imagen_defecto)
+
+            #self.label_fondo = ctk.CTkLabel(self, image=self.imagen_pista_ref, text="")
+            #self.label_fondo.grid(row=0,column=0,pady=20)
 
 
     def cabecera_frame(self):
@@ -53,15 +57,15 @@ class GameView(ctk.CTkFrame):
                                                    font=self.font_categoria,
                                                    text_color="#0580a6")
 
-        self.lbl_categoria_etiqueta.grid(row=0,column=0,padx=20,sticky="w")
+        self.lbl_categoria_etiqueta.grid(row=0,column=1,padx=20,sticky="w")
 
         self.lbl_puntos=ctk.CTkLabel(
             self.header_frame,
-            text="PUNTOS INICIALES: 30",
+            text="PUNTOS : 30",
             font=self.font_categoria,
             text_color="#0580a6"
         )
-        self.lbl_puntos.grid(row=0,column=1,padx=20,sticky="e")
+        self.lbl_puntos.grid(row=0,column=2,padx=20,sticky="e")
 
         self.btn_historial= ctk.CTkButton(
         self.header_frame,
@@ -70,38 +74,35 @@ class GameView(ctk.CTkFrame):
             width=120
         )
 
-        self.btn_historial.grid(row=0,column=2,padx=20,sticky="e")
+        self.btn_historial.grid(row=0,column=3,padx=20,sticky="e")
 
+        self.lbl_jugador = ctk.CTkLabel(
+            self.header_frame,
+            text="Jugador : Invitado",
+            font=self.font_categoria,
+            text_color="#0580a6"
+        )
+        self.lbl_jugador.grid(row=0,column=4,padx=20,sticky="w")
 
     def cargar_imagen(self,ruta_imagen:str,tamanio:tuple[int,int]=(290,410))->ctk.CTkImage:
 
-            imagen_cargada=Img.open(ruta_imagen)
+            imagen_cargada=Image.open(ruta_imagen)
             return ctk.CTkImage(light_image=imagen_cargada,dark_image=imagen_cargada,size=tamanio)
 
 
 
     def boton_pista(self,controlador_boton_pista:bool=True):
-        estado_boton="disable" if controlador_boton_pista else "enable"
-        self.btn_solicitar_pista.config(state=estado_boton)
-
-    def nombre_jugador(self):
-        pass
+        estado_boton="disable" if controlador_boton_pista else "normal"
+        self.btn_solicitar_pista.configure(state=estado_boton)
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    def nombre_jugador(self,nombre:str)->str:
+            dialogo_jugador=ctk.CTkInputDialog(
+                text="Introduce tu nombre ",
+                title="Nuevo jugador"
+            )
+            nombre_jugador=dialogo_jugador.get_input()
+            return nombre_jugador.strip()if nombre_jugador  and nombre_jugador.strip( )else "Invitadolka"
 
     def set_controller(self,controller):
         pass
