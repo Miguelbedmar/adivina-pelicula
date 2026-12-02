@@ -25,9 +25,10 @@ class GameView(ctk.CTkFrame):
 
         self.grid_columnconfigure(0,weight=1)
         self.grid_columnconfigure(1,weight=1)
-
-
+        self.nombre = "Invitado"
         self.cabecera_frame()
+
+        print("[asignado]", self.nombre)
         if os.path.exists(ruta_imagen_defecto):
             self.cargar_imagen(ruta_imagen_defecto)
 
@@ -109,14 +110,20 @@ class GameView(ctk.CTkFrame):
         self.btn_solicitar_pista.configure(state=estado_boton)
 
 
-    def nombre_jugador(self,nombre:str)->str:
+    def nombre_jugador(self,nombre:str="Invitado")->str:
             dialogo_jugador=ctk.CTkInputDialog(
                 text="Introduce tu nombre ",
                 title="Nuevo jugador"
             )
             nombre_jugador=dialogo_jugador.get_input()
-            return nombre_jugador.strip()if nombre_jugador  and nombre_jugador.strip( )else "Invitadolka"
+            return nombre_jugador.strip() if nombre_jugador  and nombre_jugador.strip() else "Invitado"
+    def actualizar_nombre_jugador(self,):
+        self.lbl_jugador.configure(text=f"{self.nombre}")
 
+    def asignar_nombre(self):
+        self.nombre=self.nombre_jugador(nombre=self.nombre)
+        self.actualizar_nombre_jugador()
+        print(f"[asignado] {self.nombre}")
     def set_controller(self,controller):
         pass
 
