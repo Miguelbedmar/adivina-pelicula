@@ -1,4 +1,5 @@
 import os.path
+from config import FONT_REGULAR_PATH,FONT_BOND_PATH
 import customtkinter as ctk
 from customtkinter import CTkFrame
 from customtkinter.windows.widgets.font import font_manager
@@ -14,8 +15,7 @@ class App(ctk.CTk):
         self.geometry("900x600")
         self._set_appearance_mode("dark")
         self.minsize(800, 600)
-        self.configurar_font()
-
+        ctk.FontManager.load_font(FONT_BOND_PATH)
         # Generamos un único contenedor para GameView y ScoresView
         self.contenedor = ctk.CTkFrame(self, fg_color="transparent")
         self.contenedor.pack(fill="both", expand=True)
@@ -46,7 +46,6 @@ class App(ctk.CTk):
 
     def mostrar_vista(self,nombre_vista):
        """ Segun la ventana solicitada la traera al frente y ocultara la ventana existente """
-
        vista = self.vista[nombre_vista]
        vista.tkraise()
 

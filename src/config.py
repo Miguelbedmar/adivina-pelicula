@@ -7,12 +7,13 @@ SRC_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
 """RUTA DE ASSETS Y DATA"""
-ASSETS_DIR = os.path.join(BASE_DIR,"assets")
-DATA_DIR = os.path.join(SRC_DIR, "data")
+ASSETS_DIR = os.path.normpath(os.path.join(BASE_DIR , "assets"))
+DATA_DIR =os.path.normpath(os.path.join(BASE_DIR,  "data"))
 
 # FONTS
-FONT_BOND_PATH = os.path.join(ASSETS_DIR ,"Boldonse-Regular.ttf")
+FONT_BOND_PATH = os.path.join(ASSETS_DIR,"Boldonse-Regular.ttf")
 FONT_REGULAR_PATH = os.path.join(ASSETS_DIR ,"Shojumaru-Regular.ttf")
+
 #IMAGENES
 DEFAULT_IMAGE_PATH = os.path.join(ASSETS_DIR, "pista-juego-pelicula.png")
 BG_IMAGE_PATH = os.path.join(ASSETS_DIR, "Fondo-juego-pelicula.avif")

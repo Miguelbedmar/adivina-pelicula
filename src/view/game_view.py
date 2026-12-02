@@ -1,12 +1,9 @@
 import os.path
 from typing import Union
-from PIL import Image as img
+from PIL import Image as Img
 import customtkinter as ctk
 
-
-
 class GameView(ctk.CTkFrame):
-    """Obtenemos la ruta de la imagen """
 
     def __init__(self, parent:Union[ ctk.CTk,ctk.CTkFrame ],controller,**kwargs):
         super().__init__(parent,**kwargs)
@@ -78,7 +75,7 @@ class GameView(ctk.CTkFrame):
 
     def cargar_imagen(self,ruta_imagen:str,tamanio:tuple[int,int]=(290,410))->ctk.CTkImage:
 
-            imagen_cargada=img.open(ruta_imagen)
+            imagen_cargada=Img.open(ruta_imagen)
             return ctk.CTkImage(light_image=imagen_cargada,dark_image=imagen_cargada,size=tamanio)
 
 
