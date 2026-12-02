@@ -15,7 +15,7 @@ class App(ctk.CTk):
         self._set_appearance_mode("dark")
         self.minsize(800, 600)
         self.configurar_font()
-        
+
         #Generamos un contenedor para GameView y ScoresView
 
         self.contenedor =ctk.CTkFrame(self,fg_color="transparent")
@@ -31,6 +31,25 @@ class App(ctk.CTk):
             frame =Vista(
                 parent=self.contenedor,
                 controller =self
+            )
+            self.vista[nombre_vista] = frame
+            frame.grid(row=0, column=0, sticky="nsew")
+
+        self.mostrar_vista("GameView")
+        self.configurar_font()
+        #Generamos un contenedor para GameView y ScoresView
+        self.contenedor =ctk.CTkFrame(self,fg_color="transparent")
+        self.contenedor.pack(fill="both", expand=True)
+
+        self.contenedor.grid_rowconfigure(0, weight=1)
+        self.contenedor.grid_columnconfigure(0, weight=1)
+
+        self.vista ={}
+
+        for Vista in (GameView,ScoresView):
+            nombre_vista = Vista.__name__
+            frame =Vista(
+                parent=self.contenedor, controller =self
             )
             self.vista[nombre_vista] = frame
             frame.grid(row=0, column=0, sticky="nsew")
