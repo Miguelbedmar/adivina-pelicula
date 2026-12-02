@@ -1,7 +1,8 @@
-import view
-from view import game_view as gv
 
+from view.app import app as App
 
 
 if __name__ == '__main__':
- print("")
+  print("Hello World")
+  print("Hello World")
+  print("Hello World")

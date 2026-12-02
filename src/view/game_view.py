@@ -1,11 +1,128 @@
+import os.path
 from typing import Union
-
+from PIL import Image as img
 import customtkinter as ctk
 
 
 
 class GameView(ctk.CTkFrame):
+    """Obtenemos la ruta de la imagen """
+
     def __init__(self, parent:Union[ ctk.CTk,ctk.CTkFrame ],controller,**kwargs):
-        super().__init__(parent, **kwargs)
+        super().__init__(parent,**kwargs)
+        ruta_directorio_imagen = os.path.dirname(os.path.abspath(__file__))
+        ruta_imagen = os.path.normpath(os.path.join(ruta_directorio_imagen, "..", "..", "assets"))
+        ruta_imagen_defecto = os.path.join(ruta_imagen, "pista-juego-pelicula")
+
+        self._set_appearance_mode("dark")
+
+        self.font_categoria=ctk.CTkFont(family="Boldonse",size=23,weight="normal")
+
+        self.controller = controller
+        self.contador_pistas = 0
+
+        self.grid_rowconfigure(0,weight=0)
+        self.grid_rowconfigure(1,weight=1)
+
+        self.grid_columnconfigure(0,weight=1)
+        self.grid_columnconfigure(1,weight=1)
 
 
+        self.cabecera_frame()
+
+        if os.path.exists(ruta_imagen_defecto):
+            self.cargar_imagen(ruta_imagen_defecto)
+
+
+    def cabecera_frame(self):
+        """"Comprobamos si existe un elemento duplicado y destruimos tanto el elemento como los widgets adjunto."""
+        if hasattr(self,"header_frame"):
+            self.header_frame.destroy()
+
+
+        self.header_frame=ctk.CTkFrame(self, height=60)
+
+        self.header_frame.grid(row=0,column=0,columnspan=2,padx=10,pady=(10,5),sticky="ew") # Disposicion  del CTKFrame
+        self.header_frame.grid_propagate(False)
+
+        self.header_frame.grid_columnconfigure(0,weight=1)
+        self.header_frame.grid_columnconfigure(1,weight=1)
+        self.header_frame.grid_columnconfigure(2,weight=0)
+        self.header_frame.grid_rowconfigure(0,weight=1)
+
+
+        self.lbl_categoria_etiqueta = ctk.CTkLabel(self.header_frame,
+                                                   text="Tipo: PELICULAS",
+                                                   font=self.font_categoria,
+                                                   text_color="#0580a6")
+
+        self.lbl_categoria_etiqueta.grid(row=0,column=0,padx=20,sticky="w")
+
+        self.lbl_puntos=ctk.CTkLabel(
+            self.header_frame,
+            text="PUNTOS INICIALES: 30",
+            font=self.font_categoria,
+            text_color="#0580a6"
+        )
+        self.lbl_puntos.grid(row=0,column=1,padx=20,sticky="e")
+
+        self.btn_historial= ctk.CTkButton(
+        self.header_frame,
+            text="VER HISTORIAL",
+            font=self.font_categoria,
+            width=120
+        )
+
+        self.btn_historial.grid(row=0,column=2,padx=20,sticky="e")
+
+
+    def cargar_imagen(self,ruta_imagen:str,tamanio:tuple[int,int]=(290,410))->ctk.CTkImage:
+
+            imagen_cargada=img.open(ruta_imagen)
+            return ctk.CTkImage(light_image=imagen_cargada,dark_image=imagen_cargada,size=tamanio)
+
+
+
+    def boton_pista(self,controlador_boton_pista:bool=True):
+        estado_boton="disable" if controlador_boton_pista else "enable"
+        self.btn_solicitar_pista.config(state=estado_boton)
+
+    def nombre_jugador(self):
+        pass
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    def set_controller(self,controller):
+        pass
+
+    def actualizar_puntos(self,puntos:int):
+        pass
+
+    def agregar_pistas(self,texto:str):
+        pass
+
+    def actualizar_imagen(self,ruta_imagen):
+        pass
+
+    def obtenter_intento(self)->str:
+        pass
+
+    def monstrar_mensaje(self,texto:str,color:str):
+        pass
+
+    def reiniciar_tablero(self):
+        pass
