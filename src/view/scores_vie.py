@@ -1,5 +1,9 @@
-import tkinter as tk
 
-class ScoresView(tk.Frame):
-    def __init__(self, master):
-        tk.Frame.__init__(self, master)
+import customtkinter as ctk
+from typing import Union
+
+
+class ScoresView(ctk.CTkFrame):
+    def __init__(self, parent:Union[ ctk.CTk,ctk.CTkFrame ],controller,**kwargs):
+        super().__init__(parent, **kwargs)
+
