@@ -15,7 +15,7 @@ class App(ctk.CTk):
         self.geometry("900x600")
         self._set_appearance_mode("dark")
         self.minsize(800, 600)
-        ctk.FontManager.load_font(FONT_BOND_PATH)
+        self.configurar_font()
         # Generamos un único contenedor para GameView y ScoresView
         self.contenedor = ctk.CTkFrame(self, fg_color="transparent")
         self.contenedor.pack(fill="both", expand=True)

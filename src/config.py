@@ -2,7 +2,7 @@ import os
 
 """"CONSTANTES DE LAS DIFERENTES RUTAS"""
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-SRC_DIR = os.path.dirname(os.path.abspath(__file__))
+SRC_DIR = os.path.dirname(BASE_DIR)
 
 
 
