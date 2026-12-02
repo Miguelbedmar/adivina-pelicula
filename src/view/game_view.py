@@ -84,6 +84,19 @@ class GameView(ctk.CTkFrame):
         )
         self.lbl_jugador.grid(row=0,column=4,padx=20,sticky="w")
 
+    def panel_izquierdo_fram(self):
+        """CONTRUIMOS UN CONTENEDOR DESTINADO A LA IMAGEN """
+        if hasattr(self,"panel_izquierdo"):
+            self.panel_izquierdo.destroy()
+
+        self.panel_izquierdo = ctk.CTkFrame(self)
+        self.panel_izquierdo.grid(row=1,column=0,padx=(10,5),pady=(10,5),sticky="ew")
+
+        self.lbl_imagen=ctk.CTkLabel(self.panel_izquierdo,text="")
+        self.lbl_imagen.grid(row=0,column=0,pady=20
+                             )
+    def panel_derecho(self):
+        pass
     def cargar_imagen(self,ruta_imagen:str,tamanio:tuple[int,int]=(290,410))->ctk.CTkImage:
 
             imagen_cargada=Image.open(ruta_imagen)
