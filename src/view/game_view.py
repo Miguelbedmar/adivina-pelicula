@@ -3,16 +3,18 @@ from typing import Union
 from PIL import Image
 import customtkinter as ctk
 
+
 class GameView(ctk.CTkFrame):
 
     def __init__(self, parent:Union[ ctk.CTk,ctk.CTkFrame ],controller,**kwargs):
-        super().__init__(parent,**kwargs)
+        super().__init__(parent,**kwargs) # Declaracion de parametros del padre
+        # Obtenemos la ruta de la imagen
         ruta_directorio_imagen = os.path.dirname(os.path.abspath(__file__))
         ruta_imagen = os.path.normpath(os.path.join(ruta_directorio_imagen, "..", "..", "assets"))
         ruta_imagen_defecto = os.path.join(ruta_imagen, "pista-juego-pelicula.png")
 
 
-
+        """CONFIGURACION DEL CTKFRAME INICIAL """
         self._set_appearance_mode("dark")
 
         self.font_categoria=ctk.CTkFont(family="Boldonse",size=23,weight="normal")
@@ -35,6 +37,8 @@ class GameView(ctk.CTkFrame):
             #self.label_fondo = ctk.CTkLabel(self, image=self.imagen_pista_ref, text="")
             #self.label_fondo.grid(row=0,column=0,pady=20)
 
+        self.panel_izquierdo_fram()
+        self.panel_derecho_fram()
 
     def cabecera_frame(self):
         """"Comprobamos si existe un elemento duplicado y destruimos tanto el elemento como los widgets adjunto."""
@@ -96,8 +100,78 @@ class GameView(ctk.CTkFrame):
         self.lbl_imagen=ctk.CTkLabel(self.panel_izquierdo,text="")
         self.lbl_imagen.grid(row=0,column=0,pady=20
                              )
-    def panel_derecho(self):
-        pass
+    def panel_derecho_fram(self):
+
+        if hasattr(self,"panel_derecho"):
+            self.panel_derecho.destroy()
+        # Configuracion del frame panel derecho
+        self.panel_derecho=ctk.CTkFrame(self)
+        self.panel_derecho.grid(row=1, column=1, padx=(10,5), pady=(5,10), sticky="nsew")
+
+        #dispocision de grid
+        self.panel_derecho.grid_rowconfigure(0,weight=1)
+        self.panel_derecho.grid_rowconfigure(1,weight=0)
+
+        self.panel_derecho.grid_columnconfigure(0,weight=1)
+        ##
+        # apartir de esta instancia se divide en pequeños bloques  bloque uno lista de pista y bloque dos controles del juego
+        # ##
+
+        self.frame_pista = ctk.CTkScrollableFrame( # Bloque pista
+            self.panel_derecho,
+            label_text="PISTA",
+            label_font=self.font_categoria
+
+        )
+        self.frame_pista.grid(row=0, column=0, padx=10, pady=(10, 5), sticky="nsew")
+
+        #Bloque controles
+
+        self.frame_controles=ctk.CTkFrame(self.panel_derecho,fg_color="transparent")
+        self.frame_controles.grid(row=1, column=0, padx=10, pady=(5,10), sticky="ew")
+        self.frame_controles.grid_columnconfigure(0,weight=1)
+
+        # Input usuario
+        self.entrada_respuesta=ctk.CTkEntry(
+            self.frame_controles,
+            placeholder_text="Introduce el nombre de pelicula o serie",
+            height=40
+        )
+
+        self.entrada_respuesta.grid(row=0,column=0,sticky="ew",pady=(0,5))
+
+        self.lbl_mensaje =ctk.CTkLabel(
+            self.frame_controles,text=""
+        )
+        self.lbl_mensaje.grid(row=1,column=0,sticky="ew",pady=(0,5))
+
+        self.frame_botones=ctk.CTkFrame(self.frame_controles,fg_color="transparent")
+        self.frame_botones.grid(row=2,column=0,sticky="ew")
+        self.frame_botones.grid_columnconfigure((0,1),weight=1)
+
+        self.btn_pedir_pista=ctk.CTkButton(
+            self.frame_botones,
+            text="PEDIR PISTA",
+            font=self.font_categoria,
+        )
+
+        self.btn_pedir_pista.grid(row=0,column=0,padx=(0,5),sticky="ew")
+
+
+        self.lbl_imagen = ctk.CTkLabel(self.frame_botones, text="")
+        self.lbl_imagen.grid(row=0, column=0, pady=20
+                                 )
+
+        self.btn_comprobar=ctk.CTkButton(
+            self.frame_botones,
+            text="ADIVINAR",
+            font=self.font_categoria,
+        )
+        self.btn_comprobar.grid(row=0,column=1,padx=(5,0),sticky="ew")
+
+    ##
+    #METODOS AUXILIARES  Y CONECTORES DE CONTROLADOR.
+    # ##
     def cargar_imagen(self,ruta_imagen:str,tamanio:tuple[int,int]=(290,410))->ctk.CTkImage:
 
             imagen_cargada=Image.open(ruta_imagen)
@@ -110,6 +184,7 @@ class GameView(ctk.CTkFrame):
         self.btn_solicitar_pista.configure(state=estado_boton)
 
 
+
     def nombre_jugador(self,nombre:str="Invitado")->str:
             dialogo_jugador=ctk.CTkInputDialog(
                 text="Introduce tu nombre ",
@@ -117,6 +192,7 @@ class GameView(ctk.CTkFrame):
             )
             nombre_jugador=dialogo_jugador.get_input()
             return nombre_jugador.strip() if nombre_jugador  and nombre_jugador.strip() else "Invitado"
+
     def actualizar_nombre_jugador(self,):
         self.lbl_jugador.configure(text=f"{self.nombre}")
 
