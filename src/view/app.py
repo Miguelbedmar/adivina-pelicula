@@ -2,18 +2,18 @@ import os.path
 import customtkinter as ctk
 from customtkinter import CTkFrame
 from customtkinter.windows.widgets.font import font_manager
-from game_view import GameView
-from scores_view import ScoresView
+from config import FONT_DIS_PATH, FONT_BOND_PATH
+from view.game_view import GameView
+from view.scores_view import ScoresView
 
 class App(ctk.CTk):
     contenedor: CTkFrame
 
     def __init__(self):
+        ctk.set_appearance_mode("dark")
         super().__init__()
         self.title("ADIVINAR_PELICULA")
-        self.geometry("900x600")
-        self._set_appearance_mode("dark")
-        self.minsize(1080, 700)
+        self.geometry("1080x700")
         self.configurar_font()
         # Generamos un único contenedor para GameView y ScoresView
         self.contenedor = ctk.CTkFrame(self, fg_color="transparent")
@@ -37,11 +37,9 @@ class App(ctk.CTk):
 
 
     def configurar_font(self):
-        ruta_font_principal = os.path.dirname(os.path.abspath(__file__))
-        ruta_assets= os.path.normpath(os.path.join(ruta_font_principal, "..", ".." , "assets"))
-        ruta_font_boldondse = os.path.join(ruta_assets,"Boldonse-Regular.ttf")
+        if FONT_BOND_PATH.exists():
+            font_manager.FontManager.load_font(str(FONT_BOND_PATH))
 
-        font_manager.FontManager.load_font(ruta_font_boldondse)
 
     def mostrar_vista(self,nombre_vista):
        """ Segun la ventana solicitada la traera al frente y ocultara la ventana existente """
@@ -49,6 +47,3 @@ class App(ctk.CTk):
        vista.tkraise()
 
 
-if __name__ == "__main__":
-    app = App()
-    app.mainloop()

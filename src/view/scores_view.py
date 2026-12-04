@@ -1,5 +1,6 @@
 import customtkinter as ctk
 from typing import Union
+
 class ScoresView(ctk.CTkFrame):
 
     def __init__(self, parent: Union[ctk.CTk, ctk.CTkFrame], controller, **kwargs):
@@ -83,7 +84,7 @@ class ScoresView(ctk.CTkFrame):
                 self.lista_frame,
                 text="No hay partidas registradas",
                 font=self.font_cabecera_tabla,
-                text_color="#0580a6"
+                text_color="#333333"
             )
 
             lbl_vacio.grid(row=0, column=0, columnspan=4, pady=40)
