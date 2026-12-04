@@ -16,7 +16,7 @@ def iniciar_juego():
     score_view = app.vista['ScoresView']
 
     jugador = game_view.nombre_jugador()
-    game_view.jugador = jugador
+    game_view.nombre_jugador = jugador
     game_view.actualizar_nombre_jugador()
 
     model = GameModel(db=db, jugador=jugador)

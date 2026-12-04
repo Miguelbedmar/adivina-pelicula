@@ -92,7 +92,13 @@ class ScoresView(ctk.CTkFrame):
 
         for i, fila in enumerate(registros):
             color_fondo = "#2b2b2b" if i % 2 == 0 else "#232323"
-            for col_ind, valor in enumerate(fila):
+            valores = (
+                fila.get("jugador", ""),
+                fila.get("pelicula", ""),
+                fila.get("puntos", 0),
+                fila.get("fecha", "")
+            )
+            for col_ind, valor in enumerate(valores):
                 lbl = ctk.CTkLabel(
                     self.lista_frame,
                     text=str(valor),

@@ -118,7 +118,7 @@ class Database:
             cursor.execute(sql)
             return [dict(fila)for fila in cursor.fetchall()]
 
-    def guardar_puntuacion(self,jugador:str,pelicula_id:int,puntos:str):
+    def guardar_puntuacion(self,jugador:str,pelicula_id:int,puntos:int):
 
         sql = "INSERT INTO historial_puntuacion (jugador,pelicula_id,puntos) VALUES (?,?,?);"
         with self.connectar() as conn:

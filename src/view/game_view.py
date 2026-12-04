@@ -28,7 +28,6 @@ class GameView(ctk.CTkFrame):
         self.grid_columnconfigure(1, weight=1)
         self.nombre = "Invitado"
         self.cabecera_frame()
-        self.nombre = self.asignar_nombre()
         print("[asignado]", self.nombre)
         if os.path.exists(self.ruta_imagen_defecto):
             self.cargar_imagen(self.ruta_imagen_defecto)
