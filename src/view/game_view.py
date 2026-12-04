@@ -11,7 +11,7 @@ class GameView(ctk.CTkFrame):
         # Obtenemos la ruta de la imagen
         ruta_directorio_imagen = os.path.dirname(os.path.abspath(__file__))
         ruta_imagen = os.path.normpath(os.path.join(ruta_directorio_imagen, "..", "..", "assets"))
-        ruta_imagen_defecto = os.path.join(ruta_imagen, "pista-juego-pelicula.png")
+        self.ruta_imagen_defecto = os.path.join(ruta_imagen, "pista-juego-pelicula.png")
 
         """CONFIGURACION DEL CTKFRAME INICIAL """
         ctk.set_appearance_mode("dark")
@@ -30,8 +30,8 @@ class GameView(ctk.CTkFrame):
         self.cabecera_frame()
         self.nombre = self.asignar_nombre()
         print("[asignado]", self.nombre)
-        if os.path.exists(ruta_imagen_defecto):
-            self.cargar_imagen(ruta_imagen_defecto)
+        if os.path.exists(self.ruta_imagen_defecto):
+            self.cargar_imagen(self.ruta_imagen_defecto)
 
 
         self.panel_izquierdo_fram()
@@ -173,8 +173,8 @@ class GameView(ctk.CTkFrame):
         return ctk.CTkImage(light_image=imagen_cargada, dark_image=imagen_cargada, size=tamanio)
 
     def boton_pista(self, controlador_boton_pista: bool = True):
-        estado_boton = "disable" if controlador_boton_pista else "normal"
-        self.btn_solicitar_pista.configure(state=estado_boton)
+        estado_boton = "disable -d" if controlador_boton_pista else "normal"
+        self.btn_pedir_pista.configure(state=estado_boton)
 
     def nombre_jugador(self, nombre: str = "Invitado") -> str:
         dialogo_jugador = ctk.CTkInputDialog(
@@ -190,7 +190,7 @@ class GameView(ctk.CTkFrame):
     def asignar_nombre(self):
         self.nombre = self.nombre_jugador(nombre=self.nombre)
         self.actualizar_nombre_jugador()
-        print(f"[asignado] {self.nombre}")
+        return self.nombre
 
     def set_controller(self, controller):
         self.controller = controller
@@ -213,6 +213,7 @@ class GameView(ctk.CTkFrame):
             justify="left",
             wraplength=350
         )
+        lbl_pistas.pack(fill="x", padx=10, pady=6)
 
     def actualizar_imagen(self, ruta_imagen):
         if os.path.exists(ruta_imagen):

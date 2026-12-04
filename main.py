@@ -1,11 +1,8 @@
-import sys
-from pathlib import Path
 
 from controller.game_logic import GameLogic
 from database import Database
 from model.game_model import GameModel
 from view.app import App
-
 
 
 def iniciar_juego():

@@ -105,15 +105,14 @@ class Database:
 
     def obtener_historial(self):
         sql = """
-            SELECT
-                h.jugador,
-                p.titulo AS pelicula,
-                h.puntos,
-                strftime('%d/%m/%Y  %H:%M', h.fecha) AS pelicula
-                FROM historial_puntuacion h
-                INNER JOIN pelicula p ON h.pelicula_id = p.id
-                ORDER BY h.puntos DESC ,h.fecha DESC ;
-        """
+              SELECT h.jugador,
+                     p.titulo,
+                     h.puntos,
+                     strftime('%d/%m/%Y  %H:%M', h.fecha) AS pelicula
+              FROM historial_puntuacion h
+                       INNER JOIN pelicula p ON h.pelicula_id = p.id
+              ORDER BY h.puntos DESC, h.fecha DESC; \
+              """
         with self.connectar() as conn:
             cursor = conn.cursor()
             cursor.execute(sql)
