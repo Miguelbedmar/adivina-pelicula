@@ -33,8 +33,6 @@ class GameView(ctk.CTkFrame):
         if os.path.exists(ruta_imagen_defecto):
             self.cargar_imagen(ruta_imagen_defecto)
 
-            # self.label_fondo = ctk.CTkLabel(self, image=self.imagen_pista_ref, text="")
-            # self.label_fondo.grid(row=0,column=0,pady=20)
 
         self.panel_izquierdo_fram()
         self.panel_derecho_fram()
@@ -53,6 +51,8 @@ class GameView(ctk.CTkFrame):
         self.header_frame.grid_columnconfigure(0, weight=1)
         self.header_frame.grid_columnconfigure(1, weight=1)
         self.header_frame.grid_columnconfigure(2, weight=0)
+        self.header_frame.grid_columnconfigure(3, weight=1)
+
         self.header_frame.grid_rowconfigure(0, weight=1)
 
         self.lbl_categoria_etiqueta = ctk.CTkLabel(self.header_frame,
@@ -234,3 +234,6 @@ class GameView(ctk.CTkFrame):
         self.boton_pista(False)
         if os.path.exists(self.ruta_imagen_defecto):
             self.actualizar_imagen(self.ruta_imagen_defecto)
+
+    def mostrar_mensaje(self, texto: str, color: str = "white"):
+        self.lbl_mensaje.configure(text=texto, text_color=color)
