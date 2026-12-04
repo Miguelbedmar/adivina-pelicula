@@ -54,7 +54,8 @@ class GameView(ctk.CTkFrame):
         self.header_frame.grid_rowconfigure(0, weight=1)
 
         self.lbl_categoria_etiqueta = ctk.CTkLabel(self.header_frame,
-                                                   text="Tipo: PELICULAS",
+                                                   text="TIPO :"
+                                                        " PELICULAS",
                                                    font=self.font_categoria,
                                                    text_color="#0580a6")
 
