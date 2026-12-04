@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass
@@ -8,16 +8,19 @@ class Pelicula:
     tipo: str
     genero: str
     anio: int
-    pista: list[str]
+    pistas: list[str] = field(default_factory=list)
 
+    @property
+    def total_pista(self)->int:
+        return len(self.pistas)
     @classmethod
-    def from_dict(cls, fila: dict) -> "pelicula":
+    def from_dict(cls, fila: dict) -> "Pelicula":
         raw_pista = fila.get("pista") or fila.get("pistas") or ""
 
         if isinstance(raw_pista, str):
-            pista_validada = [p.strip() for p in raw_pista.split("|") if p.strip()]
+            pistas_validada = [p.strip() for p in raw_pista.split("|") if p.strip()]
         else:
-            pista_validada = list(raw_pista)
+            pistas_validada = list(raw_pista)
 
         return cls(
             id=int(fila["id"]),
@@ -25,7 +28,7 @@ class Pelicula:
             tipo=str(fila["tipo"]).strip(),
             genero=str(fila["genero"]).strip(),
             anio=int(fila["anio"]),
-            pista=pista_validada,
+            pista=pistas_validada,
         )
 
 
