@@ -74,7 +74,8 @@ class GameView(ctk.CTkFrame):
             self.header_frame,
             text="VER HISTORIAL",
             font=self.font_categoria,
-            width=120
+            width=120,
+            command=lambda:self.controller.mostrar_vista("ScoresView")
         )
 
         self.btn_historial.grid(row=0, column=3, padx=20, sticky="e")
@@ -156,10 +157,6 @@ class GameView(ctk.CTkFrame):
 
         self.btn_pedir_pista.grid(row=0, column=0, padx=(0, 5), sticky="ew")
 
-        self.lbl_imagen = ctk.CTkLabel(self.frame_botones, text="")
-        self.lbl_imagen.grid(row=0, column=0, pady=20
-                             )
-
         self.btn_comprobar = ctk.CTkButton(
             self.frame_botones,
             text="ADIVINAR",
@@ -198,15 +195,16 @@ class GameView(ctk.CTkFrame):
     def set_controller(self, controller):
         self.controller = controller
         if self.controller:
-            self.btn_pedir_pista.configure(comand=self.controller.pedir_pista)
-            self.btn_comprobar.configure(comand=self.controller.comprobar_respuesta)
-            self.btn_historial.configure(comand=self.controller.historial_pista)
-            self.entrada_respuesta.bind("<Return>",lambda event:self.controller.comprobar_respuesta())
+            self.btn_pedir_pista.configure(command=self.controller.pedir_pista)
+            self.btn_comprobar.configure(command=self.controller.comprobar_respuesta)
+            self.btn_historial.configure(command=self.controller.historial_pista)
+            self.entrada_respuesta.bind("<Return>", lambda event: self.controller.comprobar_respuesta())
+
     def actualizar_puntos(self, puntos: int):
         self.lbl_puntos.configure(text=f"PUNTOS : {puntos}")
 
     def agregar_pistas(self, texto: str):
-        self.contador_pistas+=1
+        self.contador_pistas += 1
         lbl_pistas = ctk.CTkLabel(
             self.frame_pista,
             text=f"{self.contador_pistas}.{texto}",
@@ -218,25 +216,21 @@ class GameView(ctk.CTkFrame):
 
     def actualizar_imagen(self, ruta_imagen):
         if os.path.exists(ruta_imagen):
-            self.imagen_actual=self.cargar_imagen(ruta_imagen)
+            self.imagen_actual = self.cargar_imagen(ruta_imagen)
             self.lbl_imagen.configure(image=self.imagen_actual)
 
     def obtenter_intento(self) -> str:
         return self.entrada_respuesta.get().strip()
 
     def monstrar_mensaje(self, texto: str, color: str):
-        self.lbl_mensaje.configure(text=texto,text_color=color)
-
+        self.lbl_mensaje.configure(text=texto, text_color=color)
 
     def reiniciar_tablero(self):
-        self.contador_pistas=0
+        self.contador_pistas = 0
         for elemento in self.frame_pista.winfo_children():
             elemento.destroy()
-        self.entrada_respuesta.delete(0,"end")
+        self.entrada_respuesta.delete(0, "end")
         self.lbl_mensaje.configure(text="")
         self.boton_pista(False)
         if os.path.exists(self.ruta_imagen_defecto):
             self.actualizar_imagen(self.ruta_imagen_defecto)
-
-
-

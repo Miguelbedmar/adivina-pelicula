@@ -26,3 +26,11 @@ MOVIE_FILE_PATH=os.path.join(DATA_DIR ,"peliculas_adivinanza.csv")
 #REGLAS PUNTOS
 INITIAL_POINTS = 30
 COST_POINTS = 5
+
+"""ETORNO BASE DE DATOS"""
+
+DB_HOST="localhost"
+DB_PORT=3306
+DB_USER="game_arcade"
+DB_PASSWORD="game_admin"
+DB_NAME="adiviana_pelicula"

@@ -1,5 +1,4 @@
 import os.path
-from config import FONT_REGULAR_PATH,FONT_BOND_PATH
 import customtkinter as ctk
 from customtkinter import CTkFrame
 from customtkinter.windows.widgets.font import font_manager
