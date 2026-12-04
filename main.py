@@ -1,4 +1,3 @@
-
 from controller.game_logic import GameLogic
 from database import Database
 from model.game_model import GameModel
@@ -15,9 +14,8 @@ def iniciar_juego():
     game_view = app.vista['GameView']
     score_view = app.vista['ScoresView']
 
-    jugador = game_view.nombre_jugador()
-    game_view.nombre_jugador = jugador
-    game_view.actualizar_nombre_jugador()
+    jugador = game_view.asignar_nombre()
+    model = GameModel(db=db, jugador=jugador)
 
     model = GameModel(db=db, jugador=jugador)
 

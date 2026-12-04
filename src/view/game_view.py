@@ -28,7 +28,6 @@ class GameView(ctk.CTkFrame):
         self.grid_columnconfigure(1, weight=1)
         self.nombre = "Invitado"
         self.cabecera_frame()
-        print("[asignado]", self.nombre)
         if os.path.exists(self.ruta_imagen_defecto):
             self.cargar_imagen(self.ruta_imagen_defecto)
 
@@ -172,7 +171,7 @@ class GameView(ctk.CTkFrame):
         return ctk.CTkImage(light_image=imagen_cargada, dark_image=imagen_cargada, size=tamanio)
 
     def boton_pista(self, controlador_boton_pista: bool = True):
-        estado_boton = "disable -d" if controlador_boton_pista else "normal"
+        estado_boton = "disable" if controlador_boton_pista else "normal"
         self.btn_pedir_pista.configure(state=estado_boton)
 
     def nombre_jugador(self, nombre: str = "Invitado") -> str:
