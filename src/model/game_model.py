@@ -30,7 +30,7 @@ class GameModel:
         self.partida_activa = True
 
         primera_pista = None
-        if self.pelicula_actual.total_pista >0:
+        if self.pelicula_actual.total_pista > 0:
             primera_pista = self.pelicula_actual.pistas[0]
             self.indice_pista = 1
 
@@ -115,6 +115,6 @@ class GameModel:
     def _normalizar(texto: str) -> str:
         texto_nf = unicodedata.normalize("NFKD", texto.strip().lower())
         eliminar_tildes = "".join(
-            c for c in texto_nf if  unicodedata.category(c) != "Mn"
+            c for c in texto_nf if unicodedata.category(c) != "Mn"
         )
         return "".join(eliminar_tildes.split())
