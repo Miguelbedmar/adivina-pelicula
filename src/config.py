@@ -17,6 +17,7 @@ FONT_DIS_PATH = ASSETS_DIR / "Shojumaru-Regular.ttf"
 DEFAULT_IMAGE_PATH = os.path.join(ASSETS_DIR, "pista-juego-pelicula.png")
 BG_IMAGE_PATH = os.path.join(ASSETS_DIR, "Fondo-juego-pelicula.avif")
 # FICHERO CSV
+BD_PATH=DATA_DIR / "adivina_pelicula.sql"
 CSV_PATH = DATA_DIR / "peliculas_adivinanza.csv"
 IMAGEN_DEFECTO = ASSETS_DIR / "Fondo-juego-pelicula.avif"
 load_dotenv(BASE_DIR / ".env")

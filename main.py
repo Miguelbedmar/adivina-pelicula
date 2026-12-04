@@ -1,5 +1,4 @@
 
-from view.app import app as App
 
 
 if __name__ == '__main__':
