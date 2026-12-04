@@ -40,6 +40,8 @@ class App(ctk.CTk):
         if FONT_BOND_PATH.exists():
             font_manager.FontManager.load_font(str(FONT_BOND_PATH))
 
+        if FONT_DIS_PATH.exists():
+            font_manager.FontManager.load_font(str(FONT_DIS_PATH))
 
     def mostrar_vista(self,nombre_vista):
        """ Segun la ventana solicitada la traera al frente y ocultara la ventana existente """

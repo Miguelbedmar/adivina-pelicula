@@ -11,7 +11,7 @@ class GameView(ctk.CTkFrame):
         # Obtenemos la ruta de la imagen
         ruta_directorio_imagen = os.path.dirname(os.path.abspath(__file__))
         ruta_imagen = os.path.normpath(os.path.join(ruta_directorio_imagen, "..", "..", "assets"))
-        self.ruta_imagen_defecto = os.path.join(ruta_imagen, "pista-juego-pelicula.png")
+        self.ruta_imagen_defecto = os.path.join(ruta_imagen, "Fondo-juego-pelicula.avif")
 
         """CONFIGURACION DEL CTKFRAME INICIAL """
         ctk.set_appearance_mode("dark")
@@ -92,8 +92,9 @@ class GameView(ctk.CTkFrame):
             self.panel_izquierdo.destroy()
 
         self.panel_izquierdo = ctk.CTkFrame(self)
-        self.panel_izquierdo.grid(row=1, column=0, padx=(10, 5), pady=(10, 5), sticky="ew")
-
+        self.panel_izquierdo.grid(row=1, column=0, padx=(10, 5), pady=(5,10), sticky="ew")
+        self.panel_izquierdo.grid_rowconfigure(0, weight=1)
+        self.panel_izquierdo.grid_columnconfigure(0, weight=1)
         self.lbl_imagen = ctk.CTkLabel(self.panel_izquierdo, text="")
         self.lbl_imagen.grid(row=0, column=0, pady=20
                              )
@@ -165,7 +166,7 @@ class GameView(ctk.CTkFrame):
     ##
     # METODOS AUXILIARES  Y CONECTORES DE CONTROLADOR.
     # ##
-    def cargar_imagen(self, ruta_imagen: str, tamanio: tuple[int, int] = (290, 410)) -> ctk.CTkImage:
+    def cargar_imagen(self, ruta_imagen: str, tamanio: tuple[int, int] = (500, 600)) -> ctk.CTkImage:
 
         imagen_cargada = Image.open(ruta_imagen)
         return ctk.CTkImage(light_image=imagen_cargada, dark_image=imagen_cargada, size=tamanio)

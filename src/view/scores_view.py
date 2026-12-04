@@ -9,9 +9,9 @@ class ScoresView(ctk.CTkFrame):
         self._set_appearance_mode("dark")
 
         self.controller = controller
-        self.font_titulo = ctk.CTkFont(family="Display", size=23, weight="normal")
-        self.font_cabecera_tabla = ctk.CTkFont(family="Display", size=16, weight="bold")
-        self.font_fila = ctk.CTkFont(family="Display", size=14, weight="normal")
+        self.font_titulo = ctk.CTkFont(family="Shojumaru", size=23, weight="normal")
+        self.font_cabecera_tabla = ctk.CTkFont(family="Shojumaru", size=16, weight="bold")
+        self.font_fila = ctk.CTkFont(family="Shojumaru", size=14, weight="normal")
 
         self.grid_rowconfigure(0, weight=0)
         self.grid_rowconfigure(1, weight=0)
@@ -29,6 +29,8 @@ class ScoresView(ctk.CTkFrame):
 
         self.scores_frame = ctk.CTkFrame(self, height=60)
         self.scores_frame.grid(row=0, column=0, padx=10, pady=(10, 5), sticky="ew")
+        self.scores_frame.grid_rowconfigure(0, weight=1)
+        self.scores_frame.grid_columnconfigure(0, weight=1)
         self.scores_frame.grid_propagate(False)
 
         self.lbl_titulo = ctk.CTkLabel(
@@ -38,6 +40,7 @@ class ScoresView(ctk.CTkFrame):
             text_color="#0580a6"
         )
         self.lbl_titulo.grid(row=0, column=0, padx=20, sticky="w")
+
 
         self.btn_volver = ctk.CTkButton(
             self.scores_frame,
