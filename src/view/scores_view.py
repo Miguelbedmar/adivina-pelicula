@@ -1,7 +1,6 @@
 import customtkinter as ctk
 from typing import Union
 
-
 class ScoresView(ctk.CTkFrame):
 
     def __init__(self, parent: Union[ctk.CTk, ctk.CTkFrame], controller, **kwargs):
@@ -11,7 +10,7 @@ class ScoresView(ctk.CTkFrame):
 
         self.controller = controller
         self.font_titulo = ctk.CTkFont(family="Display", size=23, weight="normal")
-        self.font_cabecera_tabla = ctk.CTkFont(family="Display", size=16, weight="normal")
+        self.font_cabecera_tabla = ctk.CTkFont(family="Display", size=16, weight="bold")
         self.font_fila = ctk.CTkFont(family="Display", size=14, weight="normal")
 
         self.grid_rowconfigure(0, weight=0)
