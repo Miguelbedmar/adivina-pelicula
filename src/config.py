@@ -1,32 +1,30 @@
 import os
+from pathlib import Path
+from dotenv import load_dotenv
 
 """"CONSTANTES DE LAS DIFERENTES RUTAS"""
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-SRC_DIR = os.path.dirname(BASE_DIR)
-
-
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 """RUTA DE ASSETS Y DATA"""
-ASSETS_DIR = os.path.normpath(os.path.join(BASE_DIR , "assets"))
-DATA_DIR =os.path.normpath(os.path.join(BASE_DIR,  "data"))
+ASSETS_DIR = BASE_DIR / "/assets"
+DATA_DIR = BASE_DIR / "data"
 
 # FONTS
-FONT_BOND_PATH = os.path.join(ASSETS_DIR,"Boldonse-Regular.ttf")
-FONT_REGULAR_PATH = os.path.join(ASSETS_DIR ,"Shojumaru-Regular.ttf")
+FONT_BOND_PATH = ASSETS_DIR / "Boldonse-Regular.ttf"
+FONT_DIS_PATH = ASSETS_DIR / "Shojumaru-Regular.ttf"
 
-#IMAGENES
+# IMAGENES
 DEFAULT_IMAGE_PATH = os.path.join(ASSETS_DIR, "pista-juego-pelicula.png")
 BG_IMAGE_PATH = os.path.join(ASSETS_DIR, "Fondo-juego-pelicula.avif")
 # FICHERO CSV
-MOVIE_FILE_PATH=os.path.join(DATA_DIR ,"peliculas_adivinanza.csv")
+CSV_PATH = DATA_DIR / "peliculas_adivinanza.csv"
 
+load_dotenv(BASE_DIR / ".env")
 
-
-
-#REGLAS PUNTOS
+# REGLAS PUNTOS
 INITIAL_POINTS = 30
 COST_POINTS = 5
-JUGADOR_DEFECTO="invitado"
+JUGADOR_DEFECTO = "invitado"
 
 """ETORNO BASE DE DATOS"""
 DB_CONFIG = {
@@ -37,6 +35,3 @@ DB_CONFIG = {
     "database": os.getenv("DB_NAME", "adivina_pelicula"),
     "charset": "utf8mb4",
 }
-
-
-
