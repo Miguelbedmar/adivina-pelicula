@@ -21,9 +21,9 @@ class Database:
                    id INTEGER PRIMARY KEY AUTOINCREMENT,
                    titulo TEXT NOT NULL, UNIQUE
                     tipo TEXT NOT NULL,
-                    GENERO TEXT NOT NULL,
-                    ANIO INTEGER NOT NULL,
-                    PISTAS TEXT NOT NULL
+                    genero TEXT NOT NULL,
+                    anio INTEGER NOT NULL,
+                    pista TEXT NOT NULL
                     );
                     """
 
@@ -43,7 +43,43 @@ class Database:
             conn.commit()
 
     def cargar_csv(self):
-        pass
+        with self.connectar() as conn:
+            cursor = conn.cursor()
+            cursor.execute("SELECT COUNT(*) AS total FROM pelicula")
+            if cursor.fetchone()["total"] > 0:
+                return
+
+            if not CSV_PATH.exists():
+                print(f"[ERROR] no se encuentra el archivo {CSV_PATH}")
+                return
+
+            df = pd.read_csv(CSV_PATH, sep=",", encoding="utf-8", fillna=(""))
+            df.columns = [col.strip().lower() for col in df.columns]
+
+            cols_pista = sorted([c for c in df.columns if c.startswith("pista_")])
+            df["pista"] = df[cols_pista].applu(
+                lambda fila: " |".join(str(v).strip() for v in fila if str(v).strip()),
+                axis=1
+            )
+
+            registros = [
+                (
+                    str(fila.get("titulo", "")).strip(),
+                    str(fila.get("tipo", "pelicula")).strip(),
+                    str(fila.get("genero", "")).strip(),
+                    int(str(fila["anio"]).strip()) if str(fila.get("anio", "")).strip() else None,
+                    str(fila.get("pista", "")).strip(),
+
+                )
+                for _, fila in df.iterrows()
+                if str(fila.get("titulo", "")).strip()
+            ]
+            cursor.executemany(
+                "INSERT INTO pelicula (titulo,anio,genero,anio,pista) VALUES (?,?,?,?,?)",
+                registros
+            )
+            conn.commit()
+            print(f"[INFO] Las peliculas  {len(registros)} Se han cargado correctamente")
 
     ##
     # CONSULTAS BASE DE DATOS
