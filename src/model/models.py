@@ -11,8 +11,9 @@ class Pelicula:
     pistas: list[str] = field(default_factory=list)
 
     @property
-    def total_pista(self)->int:
+    def total_pista(self) -> int:
         return len(self.pistas)
+
     @classmethod
     def from_dict(cls, fila: dict) -> "Pelicula":
         raw_pista = fila.get("pista") or fila.get("pistas") or ""
@@ -27,8 +28,8 @@ class Pelicula:
             titulo=str(fila["titulo"]).strip(),
             tipo=str(fila["tipo"]).strip(),
             genero=str(fila["genero"]).strip(),
-            anio=int(fila["anio"]),
-            pista=pistas_validada,
+            anio=int(fila["anio"]) if fila.get("anio") else 0,
+            pistas=pistas_validada,
         )
 
 
