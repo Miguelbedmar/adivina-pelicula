@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 """RUTA DE ASSETS Y DATA"""
-ASSETS_DIR = BASE_DIR / "/assets"
+ASSETS_DIR = BASE_DIR / "assets"
 DATA_DIR = BASE_DIR / "data"
 
 # FONTS
@@ -18,7 +18,7 @@ DEFAULT_IMAGE_PATH = os.path.join(ASSETS_DIR, "pista-juego-pelicula.png")
 BG_IMAGE_PATH = os.path.join(ASSETS_DIR, "Fondo-juego-pelicula.avif")
 # FICHERO CSV
 CSV_PATH = DATA_DIR / "peliculas_adivinanza.csv"
-
+IMAGEN_DEFECTO = ASSETS_DIR / "Fondo-juego-pelicula.avif"
 load_dotenv(BASE_DIR / ".env")
 
 # REGLAS PUNTOS
@@ -35,3 +35,4 @@ DB_CONFIG = {
     "database": os.getenv("DB_NAME", "adivina_pelicula"),
     "charset": "utf8mb4",
 }
+
